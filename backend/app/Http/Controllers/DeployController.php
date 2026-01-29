@@ -33,14 +33,20 @@ class DeployController extends Controller
             return $config['org'];
         }
 
-        // Cache para evitar chamadas repetitivas ao /user
-        return Cache::remember('github_user_owner', 3600, function () use ($config) {
-            $response = Http::withToken($config['token'])
-                ->withoutVerifying()
-                ->get("{$config['base_url']}/user");
-            
-            return $response->json()['login'] ?? null;
-        });
+        try {
+            // Cache para evitar chamadas repetitivas ao /user
+            return Cache::remember('github_user_owner', 3600, function () use ($config) {
+                $response = Http::withOptions(['verify' => false])->withToken($config['token'])
+                    ->get("{$config['base_url']}/user");
+                
+                \Illuminate\Support\Facades\Log::info('GitHub User Response', ['status' => $response->status(), 'body' => $response->body()]);
+
+                return $response->json()['login'] ?? null;
+            });
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('GitHub User Owner Error: ' . $e->getMessage());
+            return null;
+        }
     }
 
     public function getRepositories()
