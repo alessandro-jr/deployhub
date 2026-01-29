@@ -17,9 +17,8 @@ Agora o backend já está pronto para rodar dentro de `backend/`.
    cd backend
    ```
 2. Instale as dependências:
-   > **Nota:** Se não tiver o Composer no PATH, use `php composer.phar install`. O arquivo `composer.phar` já está na pasta.
    ```bash
-   php composer.phar install
+   composer install
    ```
 3. Configure o arquivo `.env`:
    - `DB_CONNECTION=sqlite` (já configurado)
