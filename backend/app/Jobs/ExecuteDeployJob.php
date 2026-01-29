@@ -42,7 +42,7 @@ class ExecuteDeployJob implements ShouldQueue
                 $this->addLog("Analisando repositório: {$repo} (Proprietário: {$owner})...");
                 
                 // 1. Verificar se há diferenças entre as branches
-                $comparison = Http::withToken($githubToken)
+                $comparison = Http::withOptions(['verify' => false])->withToken($githubToken)
                     ->get("{$baseUrl}/repos/{$owner}/{$repo}/compare/{$to}...{$from}");
 
                 if ($comparison->failed()) {
@@ -69,7 +69,7 @@ class ExecuteDeployJob implements ShouldQueue
                 $this->addLog("Alterações detectadas em {$repo}. Criando Pull Request...");
 
                 // 2. Criar Pull Request
-                $prResponse = Http::withToken($githubToken)
+                $prResponse = Http::withOptions(['verify' => false])->withToken($githubToken)
                     ->post("{$baseUrl}/repos/{$owner}/{$repo}/pulls", [
                         'title' => "[DeployHub] " . ($this->execution->operation_type === 'VERSION_RELEASE' ? 'Release' : 'Sync') . " {$from} -> {$to}",
                         'head' => $from,

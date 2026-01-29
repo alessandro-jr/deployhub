@@ -183,10 +183,10 @@ const DeployPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-2">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <header className="flex flex-col gap-2 text-center items-center">
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Deploy Automático</h1>
-        <p className="text-slate-400">Integração real com GitHub para sincronização de branches e releases.</p>
+        <p className="text-slate-400 max-w-2xl">Integração real com GitHub para sincronização de branches e releases.</p>
       </header>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
